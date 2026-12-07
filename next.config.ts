@@ -11,6 +11,9 @@ const basePath = process.env.NEXT_PUBLIC_BASE_PATH || undefined;
 const nextConfig: NextConfig = {
   basePath,
   images: {
+    // 2026-12-07: se agotó la cuota gratis del optimizador de imágenes de Vercel
+    // (plan Hobby) y todas las fotos daban 402. Se sirven directo desde Supabase.
+    unoptimized: true,
     // Cada foto optimizada queda 31 días en la caché de Vercel. Las fotos de
     // Supabase no traen Cache-Control, así que sin esto se usaban 60 s y el
     // optimizador volvía a bajar el original de Supabase a cada rato (eso agotó
